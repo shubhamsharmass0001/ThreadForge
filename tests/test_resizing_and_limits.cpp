@@ -161,12 +161,13 @@ TEST(ResizingAndLimitsTest, ShutdownCancelQueuedMarksPendingTasksCancelled) {
         pending.push_back(pool.submit([i]() { return i; }));
     }
 
-    std::jthread releaser([&]() {
+    std::thread releaser([&]() {
         std::this_thread::sleep_for(15ms);
         release.count_down();
     });
 
     pool.shutdown(ShutdownMode::CancelQueued);
+    releaser.join();
 
     EXPECT_THROW((void)pool.submit([]() { return 1; }), PoolStoppedError);
     for (auto& h : pending) {

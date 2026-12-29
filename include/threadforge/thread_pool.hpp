@@ -29,6 +29,49 @@
 
 namespace threadforge {
 
+namespace detail {
+
+/**
+ * Portable RAII auto-joining thread wrapper matching std::jthread's joining
+ * semantics without requiring Apple Clang's -fexperimental-library flag.
+ */
+class JoinableThread {
+  public:
+    JoinableThread() noexcept = default;
+
+    template <typename F, typename... Args>
+        requires(!std::is_same_v<std::decay_t<F>, JoinableThread>)
+    explicit JoinableThread(F&& fn, Args&&... args)
+        : thread_(std::forward<F>(fn), std::forward<Args>(args)...) {}
+
+    JoinableThread(const JoinableThread&) = delete;
+    JoinableThread& operator=(const JoinableThread&) = delete;
+    JoinableThread(JoinableThread&& other) noexcept = default;
+
+    JoinableThread& operator=(JoinableThread&& other) noexcept {
+        if (this != &other) {
+            join();
+            thread_ = std::move(other.thread_);
+        }
+        return *this;
+    }
+
+    ~JoinableThread() { join(); }
+
+    bool joinable() const noexcept { return thread_.joinable(); }
+
+    void join() {
+        if (thread_.joinable()) {
+            thread_.join();
+        }
+    }
+
+  private:
+    std::thread thread_;
+};
+
+} // namespace detail
+
 /**
  * High-performance C++20 concurrent task scheduling engine.
  *
@@ -205,7 +248,7 @@ class ThreadPool {
         WorkStealingDeque<detail::TaskNode> deque;
         alignas(kCacheLineSize) std::atomic<bool> active{false};
         std::atomic<bool> retired{false};
-        std::jthread thread;
+        detail::JoinableThread thread;
 
         WorkerSlot(std::size_t idx, std::size_t deque_cap) : index(idx), deque(deque_cap) {}
     };

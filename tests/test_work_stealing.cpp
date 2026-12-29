@@ -21,7 +21,7 @@ TEST(WorkStealingTest, DequeSingleOwnerAndThievesPreserveAllItems) {
     std::atomic<std::uint64_t> checksum{0};
     std::atomic<bool> producer_done{false};
 
-    std::vector<std::jthread> thieves;
+    std::vector<std::thread> thieves;
     for (int t = 0; t < 4; ++t) {
         thieves.emplace_back([&]() {
             while (!producer_done.load(std::memory_order_acquire) || !dq.empty()) {

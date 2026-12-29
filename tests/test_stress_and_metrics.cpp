@@ -15,7 +15,7 @@ TEST(StressAndMetricsTest, HighContentionConcurrentSubmissionAllPolicies) {
         constexpr int kTasksPerProducer = 500;
         std::atomic<std::uint64_t> total{0};
 
-        std::vector<std::jthread> producers;
+        std::vector<std::thread> producers;
         producers.reserve(kProducers);
         for (int p = 0; p < kProducers; ++p) {
             producers.emplace_back([&, p]() {

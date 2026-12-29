@@ -95,7 +95,7 @@ void ThreadPool::spawn_worker_locked(std::size_t slot_index) {
     slot.retired.store(false, std::memory_order_relaxed);
     slot.active.store(true, std::memory_order_release);
     live_workers_.fetch_add(1, std::memory_order_release);
-    slot.thread = std::jthread([this, slot_index]() { worker_loop(slot_index); });
+    slot.thread = detail::JoinableThread([this, slot_index]() { worker_loop(slot_index); });
 }
 
 void ThreadPool::maybe_scale_up_locked() {
@@ -162,7 +162,7 @@ bool ThreadPool::push_node(std::unique_ptr<detail::TaskNode> node) {
     }
 
     std::unique_ptr<detail::TaskNode> discarded;
-    std::vector<std::jthread> to_join;
+    std::vector<detail::JoinableThread> to_join;
     bool should_notify = false;
 
     {
@@ -617,7 +617,7 @@ void ThreadPool::shutdown(ShutdownMode mode) {
         return;
     }
 
-    std::vector<std::jthread> threads_to_join;
+    std::vector<detail::JoinableThread> threads_to_join;
     {
         std::lock_guard lock(queue_mutex_);
         stop_requested_.store(true, std::memory_order_release);
@@ -680,7 +680,7 @@ void ThreadPool::resize(std::size_t new_min_workers, std::size_t new_max_workers
         }
     }
 
-    std::vector<std::jthread> to_join;
+    std::vector<detail::JoinableThread> to_join;
     {
         std::lock_guard lock(queue_mutex_);
         if (stop_requested_.load(std::memory_order_acquire)) {
