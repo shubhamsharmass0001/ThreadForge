@@ -176,6 +176,3 @@ Optimizations applied after initial profiling:
 
 ---
 
-## Original Repository Attribution
-
-ThreadForge is an independent C++20 implementation inspired by the core concepts of [`andreacasalino/Cpp-Thread-Pool`](https://github.com/andreacasalino/Cpp-Thread-Pool) (commit `6dfe65a`). No `LICENSE` file was present in that repository at the time of analysis, so **no source code was copied or vendored**. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE).
