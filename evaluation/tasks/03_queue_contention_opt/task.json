@@ -1,0 +1,7 @@
+{
+  "id": "03_queue_contention_opt",
+  "title": "Reduce Global Queue Contention with Sharded Worker Queues",
+  "difficulty": "hard",
+  "timeout_seconds": 30,
+  "extra_cxx_flags": []
+}

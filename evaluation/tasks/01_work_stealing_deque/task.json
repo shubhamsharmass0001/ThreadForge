@@ -1,0 +1,7 @@
+{
+  "id": "01_work_stealing_deque",
+  "title": "Implement Lock-Free Chase-Lev Work-Stealing Deque",
+  "difficulty": "hard",
+  "timeout_seconds": 25,
+  "extra_cxx_flags": []
+}

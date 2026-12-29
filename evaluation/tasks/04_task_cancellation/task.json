@@ -1,0 +1,7 @@
+{
+  "id": "04_task_cancellation",
+  "title": "Implement Queued and Cooperative Running Task Cancellation",
+  "difficulty": "medium",
+  "timeout_seconds": 20,
+  "extra_cxx_flags": []
+}

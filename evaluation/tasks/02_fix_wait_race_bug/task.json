@@ -1,0 +1,7 @@
+{
+  "id": "02_fix_wait_race_bug",
+  "title": "Fix Premature wait() Barrier and Atomic Memory Order Bug",
+  "difficulty": "medium",
+  "timeout_seconds": 20,
+  "extra_cxx_flags": []
+}

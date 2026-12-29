@@ -1,0 +1,7 @@
+{
+  "id": "06_sbo_memory_opt",
+  "title": "Implement Move-Only Callable with 48-Byte Small Buffer Optimization",
+  "difficulty": "hard",
+  "timeout_seconds": 20,
+  "extra_cxx_flags": []
+}

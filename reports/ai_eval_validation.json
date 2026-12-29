@@ -1,0 +1,342 @@
+{
+  "compiler": "g++",
+  "all_valid": true,
+  "tasks": [
+    {
+      "task_id": "01_work_stealing_deque",
+      "valid": true,
+      "starter": {
+        "task_id": "01_work_stealing_deque",
+        "title": "Implement Lock-Free Chase-Lev Work-Stealing Deque",
+        "difficulty": "hard",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\01_work_stealing_deque\\starter",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.485,
+          "run_seconds": 3.718,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: dq.pop() == &c, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\01_work_stealing_deque\\public_tests\\test_public.cpp, line 12\n"
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.719,
+          "run_seconds": 3.547,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: seen.load() == kN, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\01_work_stealing_deque\\held_out_tests\\test_held_out.cpp, line 51\n"
+        },
+        "all_passed": false
+      },
+      "reference": {
+        "task_id": "01_work_stealing_deque",
+        "title": "Implement Lock-Free Chase-Lev Work-Stealing Deque",
+        "difficulty": "hard",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\01_work_stealing_deque\\reference_solution",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.672,
+          "run_seconds": 0.047,
+          "exit_code": 0,
+          "stdout": "PASS public 01\n",
+          "stderr": ""
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.812,
+          "run_seconds": 0.047,
+          "exit_code": 0,
+          "stdout": "PASS held_out 01\n",
+          "stderr": ""
+        },
+        "all_passed": true
+      }
+    },
+    {
+      "task_id": "02_fix_wait_race_bug",
+      "valid": true,
+      "starter": {
+        "task_id": "02_fix_wait_race_bug",
+        "title": "Fix Premature wait() Barrier and Atomic Memory Order Bug",
+        "difficulty": "medium",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\02_fix_wait_race_bug\\starter",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 1.141,
+          "run_seconds": 3.703,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: done.load(std::memory_order_acquire) == 20, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\02_fix_wait_race_bug\\public_tests\\test_public.cpp, line 19\n"
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 1.172,
+          "run_seconds": 3.172,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: done.load(std::memory_order_acquire) == 16, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\02_fix_wait_race_bug\\held_out_tests\\test_held_out.cpp, line 21\n"
+        },
+        "all_passed": false
+      },
+      "reference": {
+        "task_id": "02_fix_wait_race_bug",
+        "title": "Fix Premature wait() Barrier and Atomic Memory Order Bug",
+        "difficulty": "medium",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\02_fix_wait_race_bug\\reference_solution",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 1.125,
+          "run_seconds": 0.125,
+          "exit_code": 0,
+          "stdout": "PASS public 02\n",
+          "stderr": ""
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 1.234,
+          "run_seconds": 0.672,
+          "exit_code": 0,
+          "stdout": "PASS held_out 02\n",
+          "stderr": ""
+        },
+        "all_passed": true
+      }
+    },
+    {
+      "task_id": "03_queue_contention_opt",
+      "valid": true,
+      "starter": {
+        "task_id": "03_queue_contention_opt",
+        "title": "Reduce Global Queue Contention with Sharded Worker Queues",
+        "difficulty": "hard",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\03_queue_contention_opt\\starter",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.609,
+          "run_seconds": 3.344,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: done.load() == 1000, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\03_queue_contention_opt\\public_tests\\test_public.cpp, line 14\n"
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.828,
+          "run_seconds": 3.156,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: sum.load() == n * (n - 1) / 2, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\03_queue_contention_opt\\held_out_tests\\test_held_out.cpp, line 29\n"
+        },
+        "all_passed": false
+      },
+      "reference": {
+        "task_id": "03_queue_contention_opt",
+        "title": "Reduce Global Queue Contention with Sharded Worker Queues",
+        "difficulty": "hard",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\03_queue_contention_opt\\reference_solution",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.875,
+          "run_seconds": 0.047,
+          "exit_code": 0,
+          "stdout": "PASS public 03\n",
+          "stderr": ""
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.906,
+          "run_seconds": 0.047,
+          "exit_code": 0,
+          "stdout": "PASS held_out 03\n",
+          "stderr": ""
+        },
+        "all_passed": true
+      }
+    },
+    {
+      "task_id": "04_task_cancellation",
+      "valid": true,
+      "starter": {
+        "task_id": "04_task_cancellation",
+        "title": "Implement Queued and Cooperative Running Task Cancellation",
+        "difficulty": "medium",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\04_task_cancellation\\starter",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.578,
+          "run_seconds": 3.141,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: t.cancel(), file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\04_task_cancellation\\public_tests\\test_public.cpp, line 9\n"
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.5,
+          "run_seconds": 4.469,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: src.request_cancel(), file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\04_task_cancellation\\held_out_tests\\test_held_out.cpp, line 12\n"
+        },
+        "all_passed": false
+      },
+      "reference": {
+        "task_id": "04_task_cancellation",
+        "title": "Implement Queued and Cooperative Running Task Cancellation",
+        "difficulty": "medium",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\04_task_cancellation\\reference_solution",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 2.281,
+          "run_seconds": 0.063,
+          "exit_code": 0,
+          "stdout": "PASS public 04\n",
+          "stderr": ""
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 1.843,
+          "run_seconds": 0.157,
+          "exit_code": 0,
+          "stdout": "PASS held_out 04\n",
+          "stderr": ""
+        },
+        "all_passed": true
+      }
+    },
+    {
+      "task_id": "05_priority_aging",
+      "valid": true,
+      "starter": {
+        "task_id": "05_priority_aging",
+        "title": "Implement Stable Priority Queue with Aging Policy",
+        "difficulty": "medium",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\05_priority_aging\\starter",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 1.765,
+          "run_seconds": 3.672,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: q.pop(t0) == 2, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\05_priority_aging\\public_tests\\test_public.cpp, line 14\n"
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.828,
+          "run_seconds": 3.625,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: q.pop(now) == 300, file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\05_priority_aging\\held_out_tests\\test_held_out.cpp, line 23\n"
+        },
+        "all_passed": false
+      },
+      "reference": {
+        "task_id": "05_priority_aging",
+        "title": "Implement Stable Priority Queue with Aging Policy",
+        "difficulty": "medium",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\05_priority_aging\\reference_solution",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.953,
+          "run_seconds": 0.078,
+          "exit_code": 0,
+          "stdout": "PASS public 05\n",
+          "stderr": ""
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.969,
+          "run_seconds": 0.078,
+          "exit_code": 0,
+          "stdout": "PASS held_out 05\n",
+          "stderr": ""
+        },
+        "all_passed": true
+      }
+    },
+    {
+      "task_id": "06_sbo_memory_opt",
+      "valid": true,
+      "starter": {
+        "task_id": "06_sbo_memory_opt",
+        "title": "Implement Move-Only Callable with 48-Byte Small Buffer Optimization",
+        "difficulty": "hard",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\06_sbo_memory_opt\\starter",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.578,
+          "run_seconds": 3.266,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "Assertion failed: static_cast<bool>(fn), file C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\06_sbo_memory_opt\\public_tests\\test_public.cpp, line 10\n"
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": false,
+          "compile_seconds": 0.641,
+          "run_seconds": 3.687,
+          "exit_code": 3221226505,
+          "stdout": "",
+          "stderr": "terminate called after throwing an instance of 'std::bad_function_call'\n  what():  bad_function_call\n"
+        },
+        "all_passed": false
+      },
+      "reference": {
+        "task_id": "06_sbo_memory_opt",
+        "title": "Implement Move-Only Callable with 48-Byte Small Buffer Optimization",
+        "difficulty": "hard",
+        "candidate_dir": "C:\\Users\\user\\OneDrive\\Desktop\\ThreadForge\\evaluation\\tasks\\06_sbo_memory_opt\\reference_solution",
+        "compiler": "g++",
+        "public_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.719,
+          "run_seconds": 0.062,
+          "exit_code": 0,
+          "stdout": "PASS public 06\n",
+          "stderr": ""
+        },
+        "held_out_tests": {
+          "compiled": true,
+          "passed": true,
+          "compile_seconds": 0.797,
+          "run_seconds": 0.063,
+          "exit_code": 0,
+          "stdout": "PASS held_out 06\n",
+          "stderr": ""
+        },
+        "all_passed": true
+      }
+    }
+  ]
+}

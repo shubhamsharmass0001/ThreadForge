@@ -1,0 +1,73 @@
+#pragma once
+
+#include <atomic>
+#include <condition_variable>
+#include <deque>
+#include <functional>
+#include <mutex>
+#include <thread>
+#include <vector>
+
+class MiniPool {
+  public:
+    explicit MiniPool(std::size_t n) {
+        for (std::size_t i = 0; i < n; ++i) {
+            workers_.emplace_back([this]() { loop(); });
+        }
+    }
+
+    ~MiniPool() {
+        {
+            std::lock_guard lk(mutex_);
+            stop_.store(true, std::memory_order_release);
+        }
+        cv_.notify_all();
+        for (auto& w : workers_) {
+            if (w.joinable()) w.join();
+        }
+    }
+
+    void push(std::function<void()> fn) {
+        {
+            std::lock_guard lk(mutex_);
+            in_flight_.fetch_add(1, std::memory_order_acq_rel);
+            queue_.push_back(std::move(fn));
+        }
+        cv_.notify_one();
+    }
+
+    void wait_all() {
+        std::unique_lock lk(done_mutex_);
+        done_cv_.wait(lk, [this]() { return in_flight_.load(std::memory_order_acquire) == 0; });
+    }
+
+  private:
+    void loop() {
+        while (true) {
+            std::function<void()> task;
+            {
+                std::unique_lock lk(mutex_);
+                cv_.wait(lk, [this]() { return stop_.load(std::memory_order_acquire) || !queue_.empty(); });
+                if (stop_.load(std::memory_order_acquire) && queue_.empty()) {
+                    return;
+                }
+                task = std::move(queue_.front());
+                queue_.pop_front();
+            }
+            if (task) task();
+            if (in_flight_.fetch_sub(1, std::memory_order_acq_rel) == 1) {
+                std::lock_guard dlk(done_mutex_);
+                done_cv_.notify_all();
+            }
+        }
+    }
+
+    std::mutex mutex_;
+    std::condition_variable cv_;
+    std::deque<std::function<void()>> queue_;
+    std::mutex done_mutex_;
+    std::condition_variable done_cv_;
+    std::atomic<std::size_t> in_flight_{0};
+    std::atomic<bool> stop_{false};
+    std::vector<std::thread> workers_;
+};

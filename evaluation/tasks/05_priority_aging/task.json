@@ -1,0 +1,7 @@
+{
+  "id": "05_priority_aging",
+  "title": "Implement Stable Priority Queue with Aging Policy",
+  "difficulty": "medium",
+  "timeout_seconds": 20,
+  "extra_cxx_flags": []
+}
