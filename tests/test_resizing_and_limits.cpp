@@ -18,10 +18,13 @@ TEST(ResizingAndLimitsTest, BoundedQueueRejectAndThrow) {
         cfg.backpressure = BackpressurePolicy::Reject;
         ThreadPool pool(cfg);
 
+        std::latch started(1);
         std::latch release(1);
-        auto blocker = pool.submit([&]() { release.wait(); });
-        // Ensure blocker is executing before filling queue.
-        std::this_thread::sleep_for(10ms);
+        auto blocker = pool.submit([&]() {
+            started.count_down();
+            release.wait();
+        });
+        started.wait();
 
         EXPECT_TRUE(pool.enqueue([]() {}));
         EXPECT_TRUE(pool.enqueue([]() {}));
@@ -41,9 +44,13 @@ TEST(ResizingAndLimitsTest, BoundedQueueRejectAndThrow) {
         cfg.backpressure = BackpressurePolicy::Throw;
         ThreadPool pool(cfg);
 
+        std::latch started(1);
         std::latch release(1);
-        auto blocker = pool.submit([&]() { release.wait(); });
-        std::this_thread::sleep_for(10ms);
+        auto blocker = pool.submit([&]() {
+            started.count_down();
+            release.wait();
+        });
+        started.wait();
 
         auto ok = pool.submit([]() { return 1; });
         EXPECT_THROW((void)pool.submit([]() { return 2; }), QueueFullError);
@@ -129,7 +136,7 @@ TEST(ResizingAndLimitsTest, DynamicResizingScalesUpAndRetiresIdleWorkers) {
     pool.wait_all();
 
     // Give idle workers time to retire back to min_workers.
-    const auto deadline = Clock::now() + 2s;
+    const auto deadline = Clock::now() + 5s;
     while (pool.worker_count() > 1u && Clock::now() < deadline) {
         std::this_thread::sleep_for(20ms);
     }

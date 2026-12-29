@@ -53,10 +53,15 @@ TEST(CoreSchedulingTest, SingleAndMultipleWorkerExecution) {
 
 TEST(CoreSchedulingTest, FifoOrderingOnSingleWorker) {
     ThreadPool pool(1, SchedulingPolicy::Fifo);
+    std::latch started(1);
     std::latch release(1);
     std::vector<int> order;
 
-    auto blocker = pool.submit([&]() { release.wait(); });
+    auto blocker = pool.submit([&]() {
+        started.count_down();
+        release.wait();
+    });
+    started.wait();
     for (int i = 0; i < 10; ++i) {
         (void)pool.submit([i, &order]() { order.push_back(i); });
     }
@@ -72,10 +77,15 @@ TEST(CoreSchedulingTest, FifoOrderingOnSingleWorker) {
 
 TEST(CoreSchedulingTest, LifoOrderingOnSingleWorker) {
     ThreadPool pool(1, SchedulingPolicy::Lifo);
+    std::latch started(1);
     std::latch release(1);
     std::vector<int> order;
 
-    auto blocker = pool.submit([&]() { release.wait(); });
+    auto blocker = pool.submit([&]() {
+        started.count_down();
+        release.wait();
+    });
+    started.wait();
     for (int i = 0; i < 10; ++i) {
         (void)pool.submit([i, &order]() { order.push_back(i); });
     }
@@ -91,10 +101,15 @@ TEST(CoreSchedulingTest, LifoOrderingOnSingleWorker) {
 
 TEST(CoreSchedulingTest, PriorityOrderingAndIdenticalPriorityStability) {
     ThreadPool pool(1, SchedulingPolicy::Priority);
+    std::latch started(1);
     std::latch release(1);
     std::vector<int> order;
 
-    auto blocker = pool.submit_priority(100, [&]() { release.wait(); });
+    auto blocker = pool.submit_priority(100, [&]() {
+        started.count_down();
+        release.wait();
+    });
+    started.wait();
 
     (void)pool.submit_priority(1, [&]() { order.push_back(101); });
     (void)pool.submit_priority(5, [&]() { order.push_back(501); });

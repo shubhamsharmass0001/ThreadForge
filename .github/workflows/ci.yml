@@ -31,7 +31,7 @@ jobs:
             build_type: Release
             extra_flags: ""
           - name: macos-arm64-release
-            os: macos-14
+            os: macos-15
             cc: clang
             cxx: clang++
             build_type: Release
@@ -39,7 +39,7 @@ jobs:
 
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Ninja (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ninja-build
@@ -73,7 +73,7 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install Ninja
         run: sudo apt-get update && sudo apt-get install -y ninja-build clang
       - name: Configure (${{ matrix.name }})
@@ -98,11 +98,11 @@ jobs:
   ai-eval-validation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Validate AI benchmark tasks
         run: python3 evaluation/harness/validate_all.py --output ai_eval_validation.json
       - name: Upload validation report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ai-eval-validation
           path: ai_eval_validation.json

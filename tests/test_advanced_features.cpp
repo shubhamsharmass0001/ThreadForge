@@ -106,10 +106,15 @@ TEST(AdvancedFeaturesTest, PriorityAgingPreventsStarvation) {
     cfg.aging.max_boost = 50;
 
     ThreadPool pool(cfg);
+    std::latch started(1);
     std::latch release(1);
     std::vector<int> order;
 
-    auto blocker = pool.submit_priority(100, [&]() { release.wait(); });
+    auto blocker = pool.submit_priority(100, [&]() {
+        started.count_down();
+        release.wait();
+    });
+    started.wait();
     // Low priority task (base 0) submitted early; wait > 4 intervals so effective >= 20.
     (void)pool.submit_priority(0, [&]() { order.push_back(1); });
     std::this_thread::sleep_for(65ms);
